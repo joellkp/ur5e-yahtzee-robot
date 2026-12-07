@@ -1,0 +1,10 @@
+/**:
+  ros__parameters:
+    base_frame: base_link
+    # Historical frame walls and 22 mm dice. Measure the board surface and
+    # usable center bounds on site before enabling motion.
+    board_min_xy: [-0.088, -0.6685]
+    board_max_xy: [0.088, -0.3945]
+    board_surface_z: 0.0
+    die_size: 0.022
+    top_tolerance: 0.005

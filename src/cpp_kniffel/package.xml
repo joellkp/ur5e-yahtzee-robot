@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>cpp_kniffel</name>
+  <version>0.1.0</version>
+  <description>Terminal Kniffel and the roll, detect and collect sequence.</description>
+  <maintainer email="robprakt@todo.todo">robprakt</maintainer>
+  <license>Apache-2.0</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>arm_control_interface</depend>
+  <depend>geometry_msgs</depend>
+  <depend>rclcpp</depend>
+  <depend>rclcpp_action</depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

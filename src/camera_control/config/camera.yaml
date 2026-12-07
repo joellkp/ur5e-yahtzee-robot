@@ -1,0 +1,37 @@
+/**:
+  ros__parameters:
+    color_topic: /camera/camera/color/image_raw
+    color_info_topic: /camera/camera/color/camera_info
+    depth_topic: /camera/camera/aligned_depth_to_color/image_raw
+    max_frame_age_s: 0.5
+    frame_wait_s: 2.0
+    calibration_file: calibration.yaml
+
+calibrate:
+  ros__parameters:
+    # Stable robot link used for T_base_ee, also configured as the arm ee_link.
+    ee_frame: wrist_3_link
+    # Inner chessboard corners (columns, rows) used by OpenCV.
+    board_columns: 4
+    board_rows: 11
+    square_size_m: 0.0  # Set the measured square size before collecting images.
+    min_samples: 8
+    max_reprojection_px: 1.0
+    max_translation_rms_m: 0.0  # Set the acceptable QR24 residuals for the setup.
+    max_linear_rms: 0.0
+
+detect_dice:
+  ros__parameters:
+    # Optical frame of the stored Z values in RealSense aligned depth.
+    # Use the color optical frame for an input that already stores color-frame Z.
+    depth_value_frame: camera_depth_optical_frame
+    model_path: ''
+    # Entry i is the pips value represented by YOLO class i. Verify for your model.
+    class_values: [1, 2, 3, 4, 5, 6]
+    confidence: 0.65
+    duplicate_iou: 0.6
+    min_box_pixels: 8.0
+    depth_patch_radius: 2
+    depth_min_m: 0.1
+    depth_max_m: 2.0
+    max_depth_spread_m: 0.008

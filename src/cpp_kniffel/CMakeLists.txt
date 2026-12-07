@@ -1,0 +1,15 @@
+cmake_minimum_required(VERSION 3.8)
+project(cpp_kniffel)
+
+find_package(ament_cmake REQUIRED)
+find_package(arm_control_interface REQUIRED)
+find_package(geometry_msgs REQUIRED)
+find_package(rclcpp REQUIRED)
+find_package(rclcpp_action REQUIRED)
+
+add_executable(kniffel_client src/kniffel_client.cpp src/scoring.cpp)
+target_compile_features(kniffel_client PRIVATE cxx_std_17)
+ament_target_dependencies(kniffel_client arm_control_interface geometry_msgs rclcpp rclcpp_action)
+install(TARGETS kniffel_client DESTINATION lib/${PROJECT_NAME})
+install(FILES LICENSE DESTINATION share/${PROJECT_NAME})
+ament_package()

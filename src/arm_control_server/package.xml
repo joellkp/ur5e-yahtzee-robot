@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>arm_control_server</name>
+  <version>0.1.0</version>
+  <description>UR5e MoveIt action server for dice handling.</description>
+  <maintainer email="robprakt@todo.todo">robprakt</maintainer>
+  <license>Proprietary</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>arm_control_interface</depend>
+  <depend>eigen</depend>
+  <depend>geometry_msgs</depend>
+  <depend>joint_trajectory_controller</depend>
+  <depend>trajectory_msgs</depend>
+  <depend>moveit_core</depend>
+  <depend>moveit_msgs</depend>
+  <depend>moveit_ros_planning_interface</depend>
+  <depend>rcl_interfaces</depend>
+  <depend>rclcpp</depend>
+  <depend>rclcpp_action</depend>
+  <depend>shape_msgs</depend>
+  <depend>urdf</depend>
+  <depend>ur_msgs</depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>ur_moveit_config</exec_depend>
+  <exec_depend>ur_robot_driver</exec_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

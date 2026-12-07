@@ -1,0 +1,7 @@
+# Return only a synchronized frameset acquired strictly after this time.
+builtin_interfaces/Time after
+---
+bool success
+string status
+std_msgs/Header header
+arm_control_interface/Die[] dice

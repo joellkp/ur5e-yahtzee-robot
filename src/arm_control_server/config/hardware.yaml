@@ -1,0 +1,59 @@
+arm_control_ur:
+  ros__parameters:
+    motion_enabled: false
+    # Verify measured geometry and the UR trajectory controller's spline interpolation on site.
+    hardware_verified: false
+    planning_group: ur_manipulator
+    ee_link: wrist_3_link
+    move_group_node: /move_group
+    robot_state_publisher_node: /robot_state_publisher
+    suction_service: /io_and_status_controller/set_io
+    suction_pin: 0
+    suction_settle_s: 3.0
+    speed_scale: 0.1
+    approach_distance_m: 0.08
+    max_pick_age_s: 8.0
+    execution_timeout_s: 60.0
+    cartesian_step_m: 0.005
+    max_cartesian_joint_step_rad: 0.15
+
+    # Historical joint angles in UR group order (radians).
+    observe_joints: [-3.141593, -0.785398, -2.356194, -1.570796, 1.570796, 0.0]
+    watch_cup_joints: [-3.141593, -0.785398, -2.356194, -3.141593, 0.0, 0.0]
+    calibration_joints: [-4.712389, -0.785398, -2.356194, -1.570796, -1.570796, 0.0]
+    pour_rotation_rad: -2.513274  # Historical wrist movement of 0.8 pi.
+
+    # Calibration only: axis-aligned box in ee_link enclosing the mounted board
+    # and its bracket. Zero dimensions block calibration movements.
+    chessboard_box_size_m: [0.0, 0.0, 0.0]
+    chessboard_box_center_m: [0.0, 0.0, 0.0]
+
+    # Measured wrist_3_link -> contact tip translation in link axes.
+    tcp_offset_m: [0.0, 0.0, 0.0]
+    tool_box_size_m: [0.0, 0.0, 0.0]
+    tool_box_center_m: [0.0, 0.0, 0.0]
+    # Link orientation at a vertical die pick (x, y, z, w).
+    pick_quaternion: [0.0, 0.0, 0.0, 0.0]
+
+    # Cylinder from the original collision scene. Verify in base_frame.
+    cup_center_m: [0.30, -0.4855, 0.095]
+    cup_radius_m: 0.0425
+    cup_height_m: 0.11
+    # Tool tip poses w.r.t. base_frame, ordered x, y, z, qx, qy, qz, qw.
+    cup_contact: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    cup_side_retreat_m: [0.0, 0.0]  # Horizontal vector pointing out from the cup.
+    pour_tip: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    cup_lift_m: 0.08
+    cup_transfer_tip_z_m: 0.0  # Measure an unobstructed horizontal transfer height.
+    drop_clearance_m: 0.04  # Clearance of die bottom above the modeled cup rim.
+
+    # Historical boxes [center_x, center_y, center_z, size_x, size_y, size_z].
+    table_box: [0.13925, 0.0, -0.06, 0.7615, 2.0, 0.1]
+    wall_box: [0.51, 0.0, 0.74, 0.02, 2.0, 1.6]
+    board_front_box: [0.0, -0.3755, 0.02, 0.22, 0.006, 0.04]
+    board_back_box: [0.0, -0.6875, 0.02, 0.22, 0.006, 0.04]
+    board_left_box: [-0.107, -0.533, 0.02, 0.006, 0.315, 0.04]
+    board_right_box: [0.107, -0.533, 0.02, 0.006, 0.315, 0.04]
+    camera_box: [-0.05, -0.5355, 0.51, 0.2, 0.2, 0.03]
+    # Cylinder [center_x, center_y, center_z, height, radius].
+    camera_holder: [-0.2415, -0.5355, 0.25, 0.5, 0.03]

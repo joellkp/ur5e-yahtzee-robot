@@ -1,0 +1,11 @@
+# Game commands: observe, roll, pick_die (suction tool mounted).
+# Calibration commands: calibration_ready, calibration_pose (chessboard mounted).
+string action
+# pick_die: position is the center of the upper die face. Orientation is unused.
+# calibration_pose: target pose of the configured end-effector link.
+geometry_msgs/PoseStamped goal
+---
+bool success
+string status
+---
+string status
