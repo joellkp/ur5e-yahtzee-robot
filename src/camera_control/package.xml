@@ -2,8 +2,8 @@
 <package format="3">
   <name>camera_control</name>
   <version>0.1.0</version>
-  <description>D415 acquisition, QR24 calibration and dice detection.</description>
-  <maintainer email="robprakt@todo.todo">robprakt</maintainer>
+  <description>RealSense D415 image acquisition, QR24 calibration and dice detection.</description>
+  <maintainer email="76818464+joellkp@users.noreply.github.com">Joell Preu</maintainer>
   <license>Proprietary</license>
   <license file="LICENSE.Apache-2.0">Apache-2.0</license>
   <buildtool_depend>python3-setuptools</buildtool_depend>

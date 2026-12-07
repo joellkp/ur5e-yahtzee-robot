@@ -2,8 +2,8 @@
 <package format="3">
   <name>arm_control_server</name>
   <version>0.1.0</version>
-  <description>UR5e MoveIt action server for dice handling.</description>
-  <maintainer email="robprakt@todo.todo">robprakt</maintainer>
+  <description>MoveIt action server for calibration poses and dice handling.</description>
+  <maintainer email="76818464+joellkp@users.noreply.github.com">Joell Preu</maintainer>
   <license>Proprietary</license>
   <buildtool_depend>ament_cmake</buildtool_depend>
   <depend>arm_control_interface</depend>

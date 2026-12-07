@@ -2,8 +2,8 @@
 <package format="3">
   <name>arm_control_interface</name>
   <version>0.1.0</version>
-  <description>Shared interfaces for the UR5e dice robot.</description>
-  <maintainer email="robprakt@todo.todo">robprakt</maintainer>
+  <description>Arm action and dice detection interfaces for the UR5e Yahtzee Robot.</description>
+  <maintainer email="76818464+joellkp@users.noreply.github.com">Joell Preu</maintainer>
   <license>Proprietary</license>
   <buildtool_depend>ament_cmake</buildtool_depend>
   <buildtool_depend>rosidl_default_generators</buildtool_depend>

@@ -2,8 +2,8 @@
 <package format="3">
   <name>cpp_kniffel</name>
   <version>0.1.0</version>
-  <description>Terminal Kniffel and the roll, detect and collect sequence.</description>
-  <maintainer email="robprakt@todo.todo">robprakt</maintainer>
+  <description>German-language Yahtzee terminal game and robot turn coordination.</description>
+  <maintainer email="76818464+joellkp@users.noreply.github.com">Joell Preu</maintainer>
   <license>Apache-2.0</license>
   <buildtool_depend>ament_cmake</buildtool_depend>
   <depend>arm_control_interface</depend>
