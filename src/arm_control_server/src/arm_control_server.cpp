@@ -83,8 +83,9 @@ bool ArmControlServer::valid_goal(const ArmControl::Goal & goal) const
   if (goal.action != "pick_die" || msg.sec < 0 || msg.nanosec >= 1000000000U) {
     return false;
   }
-  const rclcpp::Time stamp(msg, get_clock()->get_clock_type());
-  const double age = (this->now() - stamp).seconds();
+  const auto current = now();
+  const rclcpp::Time stamp(msg, current.get_clock_type());
+  const double age = (current - stamp).seconds();
   return stamp.nanoseconds() > 0 && age >= 0 && age <= max_pick_age_ &&
     operations_->valid_pick_position(goal.goal.pose);
 }
