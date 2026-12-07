@@ -86,12 +86,15 @@ public:
     detector_ = create_client<DetectDice>("detect_dice");
   }
 
-  std::array<int, 5> collect_turn()
+  std::array<int, 5> collect_turn(bool first_turn)
   {
     if (!detector_->wait_for_service(3s)) {
       throw std::runtime_error("Wuerfelerkennung nicht erreichbar.");
     }
-    // Confirm perception is configured and the playing surface is empty before pouring.
+    // Each successful pickup already returns the arm to the observation pose.
+    if (first_turn) {
+      move("observe");
+    }
     detect_after(now(), 0);
     move("roll");
     auto snapshot = detect_after(now(), 5);
@@ -261,7 +264,7 @@ void play(KniffelClient & robot)
     std::cout << "\nRunde " << round << " beginnt.\n";
     for (int player = 1; player <= players; ++player) {
       std::cout << "\nSpieler " << player << " ist am Zug.\n";
-      const auto dice = robot.collect_turn();
+      const auto dice = robot.collect_turn(round == 1 && player == 1);
       auto & board = scores[player - 1];
       display_scoreboard(board, player);
       display_dice(dice);
