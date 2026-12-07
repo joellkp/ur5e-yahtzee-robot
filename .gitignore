@@ -50,6 +50,7 @@ datasets/
 *.rar
 *.tar
 *.tar.gz
+*.tar.xz
 *.tgz
 Thumbs.db
 .DS_Store
