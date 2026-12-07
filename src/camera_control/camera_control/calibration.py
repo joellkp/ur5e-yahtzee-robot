@@ -15,24 +15,29 @@ from camera_control.frames import CameraNode, intrinsics, spin_camera
 from camera_control.qr24 import calibration_matrix, solve_qr24, transform_from_ros
 
 
+def _orient_board_corners(gray, corners, pattern):
+    cols, rows = pattern
+    grid = corners.reshape(rows, cols, 2)
+
+    def cell_level(cell):
+        x, y = np.rint(cell.mean(axis=(0, 1))).astype(int)
+        return int(gray[y, x])
+
+    # Compare each end cell with its own neighbor, even if one end is in shadow.
+    first = cell_level(grid[:2, :2]) - cell_level(grid[:2, 1:3])
+    last = cell_level(grid[-2:, -2:]) - cell_level(grid[-2:, -3:-1])
+    if min(abs(first), abs(last)) < 20 or first * last >= 0:
+        raise ValueError('Chessboard origin unclear. Check illumination and visibility.')
+    return corners if first < 0 else corners[::-1].copy()
+
+
 def estimate_board_pose(gray, pattern, square, k, d, reprojection_limit):
     """Estimate T_camera_target with an identifiable origin and metric square size."""
     found, corners = cv2.findChessboardCornersSB(gray, pattern)
     if not found:
         raise ValueError('Full chessboard not found. Keep its origin identifiable across poses.')
-    # Opposite end squares inside the corner grid have opposite colors.
-    # Use the darker one next to the origin to disambiguate a 180° flip.
+    corners = _orient_board_corners(gray, corners, pattern)
     cols, rows = pattern
-    grid = corners.reshape(rows, cols, 2)
-    first = grid[:2, :2].mean(axis=(0, 1))
-    last = grid[-2:, -2:].mean(axis=(0, 1))
-    first_level = float(cv2.getRectSubPix(gray, (3, 3), tuple(map(float, first)))[1, 1])
-    last_level = float(cv2.getRectSubPix(gray, (3, 3), tuple(map(float, last)))[1, 1])
-    if abs(first_level - last_level) < 20:
-        raise ValueError('Chessboard origin unclear. Check illumination and visibility.')
-    if first_level > last_level:
-        corners = corners[::-1].copy()
-
     object_points = np.zeros((rows * cols, 3), dtype=np.float64)
     object_points[:, :2] = np.mgrid[:cols, :rows].T.reshape(-1, 2) * square
     ok, rotation, translation = cv2.solvePnP(object_points, corners, k, d)

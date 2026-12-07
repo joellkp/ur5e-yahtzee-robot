@@ -29,7 +29,6 @@ def transform_from_ros(transform):
     if not np.isfinite(norm) or norm < 1e-12:
         raise ValueError('Invalid TF quaternion.')
     x, y, z, w = quaternion / norm
-    axis = np.array([x, y, z])
     cross = np.array([[0, -z, y], [z, 0, -x], [-y, x, 0]])
     matrix = np.eye(4)
     matrix[:3, :3] += 2 * (w * cross + cross @ cross)
