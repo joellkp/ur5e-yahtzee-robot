@@ -23,8 +23,8 @@ def calibration_matrix(matrix):
 
 
 def transform_from_ros(transform):
-    p, q = transform.translation, transform.rotation
-    quaternion = np.array([q.x, q.y, q.z, q.w], dtype=float)
+    rotation = transform.rotation
+    quaternion = np.array([rotation.x, rotation.y, rotation.z, rotation.w], dtype=float)
     norm = np.linalg.norm(quaternion)
     if not np.isfinite(norm) or norm < 1e-12:
         raise ValueError('Invalid TF quaternion.')
@@ -32,7 +32,8 @@ def transform_from_ros(transform):
     cross = np.array([[0, -z, y], [z, 0, -x], [-y, x, 0]])
     matrix = np.eye(4)
     matrix[:3, :3] += 2 * (w * cross + cross @ cross)
-    matrix[:3, 3] = [p.x, p.y, p.z]
+    translation = transform.translation
+    matrix[:3, 3] = [translation.x, translation.y, translation.z]
     return homogeneous(matrix)
 
 
@@ -48,8 +49,9 @@ def solve_qr24(pairs):
         # Column-wise vectorization of A_R X_top - Y_top B = [0 | -a_t].
         rhs = np.zeros((3, 4))
         rhs[:, 3] = -a[:3, 3]
-        blocks.append(np.hstack((np.kron(np.eye(4), a[:3, :3]),
-                                 -np.kron(b.T, np.eye(3)))))
+        x_block = np.kron(np.eye(4), a[:3, :3])
+        y_block = -np.kron(b.T, np.eye(3))
+        blocks.append(np.hstack((x_block, y_block)))
         targets.append(rhs.ravel(order='F'))
 
     design = np.vstack(blocks)
